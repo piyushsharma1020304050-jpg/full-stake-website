@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Balvora - Admin Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <style>
+        .admin-header {
+            background: var(--primary);
+            color: white;
+            padding: 2rem;
+            text-align: center;
+            font-weight: 700;
+            font-size: 1.5rem;
+            margin-bottom: 3rem;
+            border-radius: 4px;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .search-box {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .search-box input {
+            flex: 1;
+            padding: 1rem;
+            border: 1px solid #e2e8f0;
+            border-radius: 4px;
+            font-size: 1rem;
+        }
+
+        .search-box button {
+            padding: 1rem 2rem;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .search-box button:hover {
+            background: var(--accent);
+        }
+
+        .complete-btn {
+            background: #22c55e;
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 0.85rem;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .complete-btn:hover {
+            background: #16a34a;
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <a href="index.html" class="logo-container">
+            <img src="brand_logo.jpg" alt="BELVORA" class="brand-logo">
+        </a>
+        <div class="nav-right">
+            <a class="nav-link" href="index.html">Shop</a>
+            <a class="nav-link" href="admin.html" style="color: var(--accent);">Admin</a>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="admin-header">
+            ✨ Product Management
+        </div>
+
+        <div class="checkout-form" style="margin-bottom: 3rem; background: white; border: 1px solid #f1f5f9;">
+            <h3 style="color: var(--primary); margin-bottom: 2rem;">Add New Product</h3>
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Product Name</label>
+                    <input type="text" id="prod-name" placeholder="e.g. Silk Night Cream" required>
+                </div>
+                <div class="form-group">
+                    <label>Category</label>
+                    <select id="prod-category" style="width: 100%; padding: 1rem; border: 1px solid #e2e8f0; border-radius: 4px;">
+                        <option value="Serums">Serums</option>
+                        <option value="Moisturizers">Moisturizers</option>
+                        <option value="Masks">Masks</option>
+                        <option value="Lips">Lips</option>
+                        <option value="Eyes">Eyes</option>
+                        <option value="Foundation">Foundation</option>
+                        <option value="Face">Face</option>
+                        <option value="Creams">Creams</option>
+                        <option value="Cleansers">Cleansers</option>
+                        <option value="Body">Body</option>
+                        <option value="Fragrance">Fragrance</option>
+                        <option value="Nails">Nails</option>
+                    </select>
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Price (₹)</label>
+                    <input type="number" id="prod-price" placeholder="2999" required>
+                </div>
+                <div class="form-group">
+                    <label>Image URL</label>
+                    <input type="text" id="prod-image" placeholder="https://images.unsplash.com/..." required>
+                </div>
+            </div>
+            <div class="form-group">
+                <label>Description</label>
+                <textarea id="prod-desc" placeholder="Describe the luxury of this product..." required style="min-height: 100px;"></textarea>
+            </div>
+            <button class="btn" onclick="addProduct()" style="width: auto; padding: 1rem 3rem;">Add Product to Store</button>
+        </div>
+
+        <div class="admin-header">
+            📊 Customer Orders & Shipping Addresses
+        </div>
+
+        <div class="search-box">
+            <input 
+                type="text" 
+                id="search-input" 
+                placeholder="🔍 Search by customer name, phone, email, or order ID..." 
+                onkeyup="searchOrders()"
+            >
+        </div>
+
+        <div id="orders-list" class="orders-list"></div>
+    </div>
+
+    <footer>
+        <p>&copy; 2024 BALVORA - Premium Beauty. All rights reserved.</p>
+        <p style="margin-top: 1rem; color: #aaa; font-size: 0.9rem;">Luxury Skincare & Cosmetics | Crafted to Perfection</p>
+    </footer>
+
+    <script src="admin.js" defer></script>
+</body>
+</html>
